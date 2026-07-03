@@ -1,0 +1,23 @@
+[project]
+name = "django-portfolio"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "tamirlan1919",email = "tchinchaev@bk.ru"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "django (==5.0.6)",
+    "psycopg (>=3.3.4,<4.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.1.0"
+

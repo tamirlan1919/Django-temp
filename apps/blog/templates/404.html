@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Страница не найдена{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-code">404</div>
+    <h1>Страница не найдена</h1>
+    <p>Похоже, такой страницы не существует, она была удалена или вы перешли по неверной ссылке.</p>
+    <a href="/" class="btn">← Вернуться на главную</a>
+</div>
+
+<style>
+    .error-page {
+        text-align: center;
+        background: #fff;
+        border-radius: 14px;
+        padding: 4rem 2rem;
+        box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .error-code {
+        font-size: 6rem;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, #1a1a2e, #7c83fd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+    }
+    .error-page h1 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: .75rem;
+    }
+    .error-page p {
+        color: #666;
+        font-size: 1rem;
+        max-width: 420px;
+        margin: 0 auto 2rem;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+        .error-page { padding: 3rem 1.25rem; }
+        .error-code { font-size: 4.5rem; }
+        .error-page h1 { font-size: 1.4rem; }
+    }
+</style>
+{% endblock %}

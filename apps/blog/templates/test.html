@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form action="/blog/test/" method="post">
+    {% csrf_token %}
+    <input type="text" placeholder="Type login" name="login"><br>
+    <input type="password" placeholder="Type password" name="password"><br>
+    <button type="submit">Send</button>
+</form>
+
+</body>
+</html>

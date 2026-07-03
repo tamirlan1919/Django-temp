@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% block title %}Статьи{% endblock %}
+
+{% block content %}
+<div class="list-header">
+    <h1 class="page-title">Статьи</h1>
+    <p class="page-subtitle">Опубликовано {{ published }} из {{ total }}</p>
+</div>
+
+<div class="article-grid">
+{% for article in articles %}
+<article class="post-card">
+    <a href="{% url 'blog:article_detail' article.id %}" class="post-card-media">
+        {% if article.image %}
+            <img src="{{ article.image.url }}" alt="{{ article.title }}">
+        {% else %}
+            <div class="post-card-media placeholder">📝</div>
+        {% endif %}
+    </a>
+
+    <div class="post-card-body">
+        <div class="post-card-meta">
+            <span class="meta-date">{{ article.created_at|date:"d E Y" }}</span>
+            <span class="meta-views">👁 {{ article.views_count }}</span>
+        </div>
+
+        <h2><a href="{% url 'blog:article_detail' article.id %}">{{ article.title }}</a></h2>
+        <p class="excerpt">{{ article.content|striptags|truncatechars:140 }}</p>
+
+        <div class="post-card-footer">
+            <a class="btn" href="{% url 'blog:article_detail' article.id %}">Читать →</a>
+        </div>
+    </div>
+</article>
+{% empty %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>Статей пока нет.</p>
+</div>
+{% endfor %}
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="page-link">← Назад</a>
+    {% else %}
+        <span class="page-link disabled">← Назад</span>
+    {% endif %}
+
+    <span class="page-current">Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="page-link">Вперёд →</a>
+    {% else %}
+        <span class="page-link disabled">Вперёд →</span>
+    {% endif %}
+</nav>
+{% endif %}
+
+<style>
+    .list-header { margin-bottom: 2.25rem; }
+
+    .article-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .post-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0,0,0,.07);
+        transition: box-shadow .2s, transform .2s;
+        display: flex;
+        flex-direction: column;
+    }
+    .post-card:hover {
+        box-shadow: 0 10px 28px rgba(0,0,0,.12);
+        transform: translateY(-3px);
+    }
+
+    .post-card-media {
+        display: block;
+        height: 170px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a1a2e, #7c83fd);
+    }
+    .post-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .35s ease;
+    }
+    .post-card:hover .post-card-media img { transform: scale(1.05); }
+    .post-card-media.placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+    }
+
+    .post-card-body {
+        padding: 1.4rem 1.5rem 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: .65rem;
+        flex: 1;
+    }
+
+    .post-card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: .78rem;
+        color: #999;
+        font-weight: 600;
+        letter-spacing: .02em;
+    }
+
+    .post-card-body h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .post-card-body h2 a {
+        color: #1a1a2e;
+        text-decoration: none;
+    }
+    .post-card-body h2 a:hover { color: #4a4fcf; }
+
+    .post-card-body .excerpt {
+        color: #666;
+        font-size: .9rem;
+        line-height: 1.6;
+        flex: 1;
+    }
+
+    .post-card-footer {
+        margin-top: .25rem;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 1rem;
+        color: #999;
+    }
+    .empty-icon {
+        font-size: 3rem;
+        margin-bottom: .75rem;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+    }
+    .page-link {
+        color: #4a4fcf;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: .9rem;
+        padding: .5rem 1rem;
+        border-radius: 8px;
+        transition: background .2s;
+    }
+    .page-link:hover { background: #ededff; }
+    .page-link.disabled {
+        color: #ccc;
+        pointer-events: none;
+    }
+    .page-current {
+        color: #888;
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+        .article-grid { grid-template-columns: 1fr; }
+        .pagination { gap: .5rem; }
+    }
+</style>
+{% endblock %}
