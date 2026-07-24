@@ -22,11 +22,21 @@ app_name = 'blog'
 
 urlpatterns = [
     path('', views.article_list, name='article_list'),
+    path('about/', views.about, name='about'),
+    path('create-post/', views.create_post, name='article_create'),
+    path('update-post/<int:pk>/', views.update_post, name='article_update'),
     path('disp/', views.LoggedView.as_view()),
+    path('category/<slug:slug>/', views.posts_by_category, name='posts_by_category'),
+    path('tag/<slug:slug>/', views.posts_by_tags, name='posts_by_tags'),
     path('<int:pk>/', views.article_detail, name='article_detail'),
+
+    path('test/', views.TestView.as_view(), name='test'),
+    path('feedback/', views.feedback_raw, name='feedback'),
+
     path('login/', views.LoginView.as_view(), name='login'),
+    path('register/', views.register_view, name='register'),
+    path('logout/', views.logout_view, name='logout'),
+    path('me/', views.get_me, name='me'),
 ]
-
-
 
 

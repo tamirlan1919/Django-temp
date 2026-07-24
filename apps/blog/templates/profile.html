@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="{{ request.user.username }}">
+                {% else %}
+                    <span>{{ request.user.username|first|upper }}</span>
+                {% endif %}
+            </div>
+            <div>
+                <div class="hero-badge">Личный кабинет</div>
+                <h1 class="form-title">{{ request.user.username }}</h1>
+                <p class="form-subtitle">
+                    {% if request.user.email %}
+                        {{ request.user.email }}
+                    {% else %}
+                        Email не указан
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <form method="post" class="site-form" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="alert">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit">Сохранить профиль</button>
+                <a href="{% url 'blog:article_list' %}" class="btn-secondary">К статьям</a>
+            </div>
+        </form>
+
+        <form method="post" action="{% url 'blog:logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Выйти из аккаунта</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

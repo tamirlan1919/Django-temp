@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="login-icon">✨</div>
+            <h1>Создать аккаунт</h1>
+            <p>Зарегистрируйтесь, чтобы создавать и редактировать посты.</p>
+        </div>
+
+        <form method="post" class="login-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="field-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <div class="input-wrap">
+                    {{ field }}
+                </div>
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="alert">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <div class="login-footer">
+            <a href="{% url 'blog:login' %}">Уже есть аккаунт?</a>
+            <a href="{% url 'blog:article_list' %}">К статьям</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
