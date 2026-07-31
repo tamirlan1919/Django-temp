@@ -2,23 +2,23 @@ from django import forms
 from apps.blog.models import Post
 
 
-# class ArticleForm(forms.Form):
-#     title = forms.CharField(
-#         label='Загаловок',
-#         max_length=200,
-#         required=True,
-#         widget=forms.TextInput(attrs={
-#             'placholder': 'Загаловок поста'
-#         })
-#     )
-#     CATEGORY_CHOICES = [('ai', 'AI'), ('python', 'Python')]
-#     category = forms.ChoiceField(choices=CATEGORY_CHOICES, widget=forms.RadioSelect)
-#     content = forms.CharField(
-#         label='Контент',
-#         required=True,
-#         widget=forms.Textarea()
-#     )
-#
+class ArticleForm(forms.Form):
+    title = forms.CharField(
+        label='Загаловок',
+        max_length=200,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'placholder': 'Загаловок поста'
+        })
+    )
+    CATEGORY_CHOICES = [('ai', 'AI'), ('python', 'Python')]
+    category = forms.ChoiceField(choices=CATEGORY_CHOICES, widget=forms.RadioSelect)
+    content = forms.CharField(
+        label='Контент',
+        required=True,
+        widget=forms.Textarea()
+    )
+
 
 
 class PostForm(forms.ModelForm):

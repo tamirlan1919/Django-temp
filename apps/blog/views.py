@@ -110,6 +110,7 @@ def article_list(request):
                 )
 
 
+
     return _render_post_list(request, posts_qs)
 
 
@@ -225,6 +226,7 @@ def register_view(request):
 
 @login_required(login_url='blog:login')
 def get_me(request):
+
     profile, _ = UserProfile.objects.get_or_create(user=request.user)
 
     if request.method == 'POST':

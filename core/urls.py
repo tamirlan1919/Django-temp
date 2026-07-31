@@ -23,6 +23,7 @@ from django.views.static import serve
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('apps.blog.urls')),
+    path('api/v1/', include('apps.blog.api.urls')),
 
     # served unconditionally (not only under DEBUG) since this project runs
     # with DEBUG=False in both dev and prod settings
