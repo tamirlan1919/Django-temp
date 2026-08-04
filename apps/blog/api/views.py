@@ -2,12 +2,15 @@ from rest_framework.views import APIView
 from django.db.models import Q
 from rest_framework import status
 from rest_framework.response import Response
+
+from apps.blog.api.permissions import IsAuthorOrStaffReadOnly
 from apps.blog.models import Category, Post, Tag, UserProfile
 from apps.blog.api.serializers import CategorySerializer, PostSerializer, AuthorSerializer
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
 from rest_framework.viewsets import ViewSet
 
 class PostListAPIView(APIView):
+    permission_classes = [IsAuthorOrStaffReadOnly]
     def get(self, request): #
         posts = (
             Post.objects
@@ -48,3 +51,17 @@ class AuthorAPIView(APIView):
         data = UserProfile.objects.all()
         serializer = AuthorSerializer(data, many=True)
         return Response(serializer.data)
+
+
+class MeAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        profile = UserProfile.objects.get(user=request.user)
+        serialiser = AuthorSerializer(profile)
+        return Response({
+            'id': request.user.id,
+            'username': request.user.username,
+            'email': request.user.email,
+            'profile': serialiser.data
+        })
