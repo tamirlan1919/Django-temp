@@ -3,33 +3,64 @@ from django.db.models import Q
 from rest_framework import status
 from rest_framework.response import Response
 
+from apps.blog.api.filters import PostFilter
 from apps.blog.api.permissions import IsAuthorOrStaffReadOnly
 from apps.blog.models import Category, Post, Tag, UserProfile
 from apps.blog.api.serializers import CategorySerializer, PostSerializer, AuthorSerializer
-from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
-from rest_framework.viewsets import ViewSet
+from rest_framework.permissions import  IsAuthenticated
+from django_filters.rest_framework import DjangoFilterBackend
 
-class PostListAPIView(APIView):
-    permission_classes = [IsAuthorOrStaffReadOnly]
-    def get(self, request): #
-        posts = (
-            Post.objects
-            .filter(is_published=True)
-            .select_related('author', 'category')
-            .prefetch_related('tags')
-            .order_by('-created_at')
-                 )
-        serializer = PostSerializer(posts, many=True, context={'request': request})
-        return Response(serializer.data, status=status.HTTP_200_OK)
+from rest_framework.filters import SearchFilter, OrderingFilter
 
-    def post(self, request):
-        serializer = PostSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        author = UserProfile.objects.first()
-        post = serializer.save(author=author)
-        serializer_response = PostSerializer(post)
-        return Response(serializer_response.data, status=status.HTTP_201_CREATED)
+from rest_framework import viewsets
 
+from apps.blog.api.pagination import PostPageNumberPagination
+# class PostListAPIView(APIView):
+#     permission_classes = [IsAuthorOrStaffReadOnly]
+#     pagination_class = PostPageNumberPagination
+#     def get(self, request): #
+#         posts = (
+#             Post.objects
+#             .filter(is_published=True)
+#             .select_related('author', 'category') #N+1
+#             .prefetch_related('tags') #удаляются дубликаты
+#             .order_by('-created_at') #Сортировка
+#                  )
+#
+#         paginator = self.pagination_class()
+#
+#         page = paginator.paginate_queryset(
+#             posts,
+#             request,
+#             view=self
+#         )
+#
+#         serializer = PostSerializer(page, many=True, context={'request': request})
+#         return paginator.get_paginated_response(serializer.data)
+#
+#     def post(self, request):
+#         serializer = PostSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         author = UserProfile.objects.first()
+#         post = serializer.save(author=author)
+#         serializer_response = PostSerializer(post)
+#         return Response(serializer_response.data, status=status.HTTP_201_CREATED)
+
+
+class PostAPIViewSet(viewsets.ModelViewSet):
+    queryset = Post.objects.all()
+    serializer_class = PostSerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_class = PostFilter
+    search_fields = [
+        'title',
+        'content'
+    ]
+    ordering_fields = [
+        'created_at',
+        'views_count'
+    ]
+    pagination_class = PostPageNumberPagination
 
 
 class CaregoryAPIView(APIView):

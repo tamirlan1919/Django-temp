@@ -8,7 +8,7 @@ def is_post_author(user, post):
 
 class IsAuthorOrStaffReadOnly(permissions.BasePermission):
 
-    def has_permission(self, request, view, obj):
+    def has_permission(self, request, obj):
         if request.method in permissions.SAFE_METHODS:
             return True
         return is_post_author(request.user, obj) or request.user.is_staff
