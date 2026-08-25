@@ -26,8 +26,8 @@ urlpatterns = [
     path('create-post/', views.create_post, name='article_create'),
     path('update-post/<int:pk>/', views.update_post, name='article_update'),
     path('disp/', views.LoggedView.as_view()),
-    path('category/<slug:slug>/', views.posts_by_category, name='posts_by_category'),
-    path('tag/<slug:slug>/', views.posts_by_tags, name='posts_by_tags'),
+    path('category/<slug:my_slug>/', views.posts_by_category, name='posts_by_category'),
+    path('tag/<slug:my_slug>/', views.posts_by_tags, name='posts_by_tags'),
     path('<int:pk>/', views.article_detail, name='article_detail'),
 
     path('test/', views.TestView.as_view(), name='test'),

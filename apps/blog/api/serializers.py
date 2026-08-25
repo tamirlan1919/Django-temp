@@ -111,3 +111,30 @@ class DisplaySettingsSerializer(serializers.Serializer):
     items_per_page = serializers.IntegerField(min_value=5, max_value=50, default=10)
     show_avatars = serializers.BooleanField(default=True)
     last_updated = serializers.DateTimeField(read_only=True)
+
+
+class EmployeesSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField(max_length=120)
+    age = serializers.IntegerField()
+    position = serializers.CharField(min_length=3, max_length=50)
+    department = serializers.CharField(min_length=3, max_length=50)
+    salary = serializers.IntegerField()
+    isActive = serializers.BooleanField(default=True)
+    skills = serializers.ListField(
+        child=serializers.CharField(),
+        required=False
+    )
+
+
+class EmployeesCreateSerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=120)
+    age = serializers.IntegerField()
+    position = serializers.CharField(min_length=3, max_length=50)
+    department = serializers.CharField(min_length=3, max_length=50)
+    salary = serializers.IntegerField()
+    isActive = serializers.BooleanField(default=True)
+    skills = serializers.ListField(
+        child=serializers.CharField(),
+        required=False
+    )

@@ -121,11 +121,11 @@ def about(request):
     })
 
 
-def posts_by_category(request, slug):
-    category = get_object_or_404(Category, slug=slug)
+def posts_by_category(request, my_slug):
+    category = get_object_or_404(Category, slug=my_slug)
     posts_qs = (Post.objects
-                .select_related('category', 'author__user')
-                .prefetch_related('tags')
+                .select_related('category', 'author__user') #One to One, One To many
+                .prefetch_related('tags') #Many to many
                 .filter(is_published=True, category=category)
                 .order_by('-created_at')
                 )
