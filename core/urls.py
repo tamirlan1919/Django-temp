@@ -18,14 +18,16 @@ import re
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include, re_path
+from django.views.decorators.csrf import csrf_exempt
 from django.views.static import serve
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
+from graphene_django.views import GraphQLView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('apps.blog.urls')),
     path('api/v1/', include('apps.blog.api.urls')),
-
+    path('graphql/', csrf_exempt(GraphQLView.as_view(graphiql=True))),
     path('api/v1/schema/', SpectacularAPIView.as_view(), name='schema'),
     # Optional UI:
     path('api/v1/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),

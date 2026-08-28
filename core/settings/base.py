@@ -63,6 +63,7 @@ INSTALLED_APPS = [
 INSTALLED_APPS += [
     'corsheaders',
     'drf_spectacular',
+    'graphene_django',
     'rest_framework',
     'django_filters',
     'rest_framework.authtoken',
@@ -80,6 +81,9 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 5
 
 
+}
+GRAPHENE = {
+    "SCHEMA": "apps.blog.graphql.schema.schema"
 }
 
 SPECTACULAR_SETTINGS = {
